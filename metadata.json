@@ -1,0 +1,5 @@
+{
+  "name": "RescueLink: Emergency Ambulance Tracker",
+  "description": "High-fidelity emergency dispatch and tracking system for hospitals and patients.",
+  "requestFramePermissions": ["geolocation"]
+}

@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user contact and medical information.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "insuranceId": { "type": "string" },
+        "medicalInfo": {
+          "type": "object",
+          "properties": {
+            "bloodType": { "type": "string" },
+            "allergies": { "type": "string" },
+            "conditions": { "type": "string" }
+          }
+        }
+      },
+      "required": ["name", "email", "phone"]
+    },
+    "SOSRequest": {
+      "title": "SOS Request",
+      "description": "An emergency request for an ambulance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "location": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "timestamp": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Dispatched", "Resolved"]
+        },
+        "assignedAmbulanceId": { "type": "string" },
+        "medicalInfo": { "$ref": "UserProfile/properties/medicalInfo" }
+      },
+      "required": ["userId", "userName", "location", "timestamp", "status"]
+    },
+    "Ambulance": {
+      "title": "Ambulance",
+      "description": "Information about an ambulance in the fleet.",
+      "type": "object",
+      "properties": {
+        "plate": { "type": "string" },
+        "driver": { "type": "string" },
+        "contact": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["Available", "Dispatched", "On Scene", "Returning"]
+        },
+        "location": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "eta": { "type": "number" }
+      },
+      "required": ["plate", "driver", "contact", "status", "location"]
+    }
+  },
+  "firestore": {
+    "/user_profiles/{userId}": {
+      "schema": "UserProfile",
+      "description": "Profiles for each user."
+    },
+    "/sos_requests/{sosId}": {
+      "schema": "SOSRequest",
+      "description": "Active and past SOS requests."
+    },
+    "/ambulances/{ambulanceId}": {
+      "schema": "Ambulance",
+      "description": "Real-time tracking of the ambulance fleet."
+    }
+  }
+}
